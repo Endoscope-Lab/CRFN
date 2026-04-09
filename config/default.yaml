@@ -1,0 +1,39 @@
+experiment_name: crfn
+data_path: ./data/demo
+dataset: MFI-WHU                  # [Lytro|Real-MFF|MFI-WHU|Lytro3]
+save_path: ./result/
+writer_path: ./run/
+
+input_typex: source_img         # [noise|meshgrid|source_img]
+input_typem: noise              # [noise|meshgrid|source_img]
+input_channelx: 2               # [8|2]
+input_channelm: 2               # [8|2|1]
+attention: None                 # [None|non-local|dual-attention]
+num_source: 2                   # [1|2]
+scales: 1                       # [1|4]
+
+pad: reflection
+reg_noise_std: 0.001
+reg_lr: 0.00004
+lr: 0.01
+alpha: 20
+beta: 0.05
+rate: 1
+alpha_reg: 1.0
+
+# Difference map settings
+use_registration: true
+use_diff_map: true
+diff_threshold: 10              # tau (paper: 0.04 on [0,1] scale = 10 on [0,255] scale)
+diff_mode: absolute
+concat_mode: channel
+
+# Iteration settings
+reg_save_freq: 100
+reg_num_iter: 15000
+num_iter: 1300
+img_size: [520, 520]
+save_freq: 100
+percep_freq: 100
+rand_seed: 17
+thresh: 600
